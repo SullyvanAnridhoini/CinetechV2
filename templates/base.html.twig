@@ -17,6 +17,7 @@
     <nav>
         <a href="{{ path('app_home') }}">CinéTech</a>
         <a href="{{ path('app_movie_index') }}">Catalogue</a>
+        {% if is_granted('ROLE_USER') %}<a href="{{ path('app_watchlist_index') }}">Ma liste</a>{% endif %}
         {% if is_granted('ROLE_ADMIN') %}
             <a href="{{ path('app_movie_new') }}">Ajouter un film</a>
             <a href="{{ path('app_category_index') }}">Gérer les catégories</a>
