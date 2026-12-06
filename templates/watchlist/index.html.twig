@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ma liste{% endblock %}
+
+{% block body %}
+<h1>Ma liste</h1>
+<p>Taux de complétion : <strong>{{ completion }} %</strong></p>
+<p>
+    <a href="{{ path('app_watchlist_index') }}">Tout</a> ·
+    <a href="{{ path('app_watchlist_index', {status: 'to_watch'}) }}">À voir</a> ·
+    <a href="{{ path('app_watchlist_index', {status: 'watched'}) }}">Déjà vus</a> ·
+    <a href="{{ path('app_watchlist_new') }}">Ajouter un film</a>
+</p>
+{% for item in items %}
+    <article>
+        <h2><a href="{{ path('app_movie_show', {id: item.movie.id}) }}">{{ item.movie.title }}</a></h2>
+        <p>
+            {{ item.watched ? 'Vu le ' ~ item.watchedAt|date('d/m/Y') : 'À voir' }}
+            · ajouté le {{ item.createdAt|date('d/m/Y') }}
+        </p>
+        <p>{{ item.note }}</p>
+        <a href="{{ path('app_watchlist_edit', {id: item.id}) }}">Modifier</a>
+        <form class="inline" method="post" action="{{ path('app_watchlist_delete', {id: item.id}) }}" onsubmit="return confirm('Retirer ce film ?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete_watchlist' ~ item.id) }}">
+            <button type="submit">Retirer</button>
+        </form>
+    </article>
+{% else %}
+    <p>Aucun film.</p>
+{% endfor %}
+{% endblock %}
