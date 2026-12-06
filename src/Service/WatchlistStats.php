@@ -6,11 +6,7 @@ use App\Entity\WatchlistItem;
 
 class WatchlistStats
 {
-    /**
-     * @param WatchlistItem[] $items
-     *
-     * @return int pourcentage de films vus, de 0 à 100
-     */
+
     public function completionRate(array $items): int
     {
         if ([] === $items) {

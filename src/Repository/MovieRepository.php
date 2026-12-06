@@ -13,7 +13,6 @@ class MovieRepository extends ServiceEntityRepository
         parent::__construct($registry, Movie::class);
     }
 
-    /** Une seule requête grâce à la jointure (pas de N+1). */
     public function findAllWithCategory(string $search = ''): array
     {
         $qb = $this->createQueryBuilder('m')

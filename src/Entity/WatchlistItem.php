@@ -95,7 +95,6 @@ class WatchlistItem
         return $this->status;
     }
 
-    /** Règle métier : la date de visionnage suit le statut. */
     public function setStatus(string $status): static
     {
         $this->status = $status;

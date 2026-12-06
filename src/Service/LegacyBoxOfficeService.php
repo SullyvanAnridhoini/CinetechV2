@@ -20,11 +20,6 @@ final class LegacyBoxOfficeService
         return '['.mb_strtoupper($tag).'] '.$entry['title'];
     }
 
-    /**
-     * Les notes absentes (null) sont ignorées. Sans aucune note, la moyenne vaut 0.
-     *
-     * @param array<int, int|float|null> $ratings
-     */
     public function calculateAverageRating(array $ratings): float
     {
         $ratings = array_filter($ratings, fn ($rating) => null !== $rating);
@@ -36,10 +31,7 @@ final class LegacyBoxOfficeService
         return round(array_sum($ratings) / count($ratings), 1);
     }
 
-    /**
-     * -25 % avant 18 ans ou à partir de 65 ans, sinon -20 % pour les membres.
-     * Les réductions ne se cumulent pas.
-     */
+
     public function calculateTicketPrice(float $basePrice, int $age, bool $isMember): float
     {
         $price = $basePrice;

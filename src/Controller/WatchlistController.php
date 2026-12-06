@@ -80,7 +80,6 @@ class WatchlistController extends AbstractController
         return $this->redirectToRoute('app_watchlist_index', [], Response::HTTP_SEE_OTHER);
     }
 
-    /** Protection anti-IDOR : seul le propriétaire agit sur son élément. */
     private function denyUnlessOwner(WatchlistItem $item): void
     {
         if ($item->getUser() !== $this->getUser()) {
