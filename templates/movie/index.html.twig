@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue{% endblock %}
+
+{% block body %}
+<h1>Catalogue</h1>
+<form method="get">
+    <input type="search" name="search" value="{{ search }}" placeholder="Titre">
+    <button type="submit">Rechercher</button>
+</form>
+{% for movie in movies %}
+    <article>
+        <h2><a href="{{ path('app_movie_show', {id: movie.id}) }}">{{ movie.title }}</a></h2>
+        <p>{{ movie.category.name }} · {{ movie.releaseDate|date('Y') }}</p>
+        <p>{{ (movie.synopsis ?? '')|slice(0, 100) }}…</p>
+    </article>
+{% else %}
+    <p>Aucun film.</p>
+{% endfor %}
+{% endblock %}
